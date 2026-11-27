@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda - UTEQGram</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-lite/1.3.0/material.indigo-pink.min.css">
+  <link rel="stylesheet" href="/src/css/app.css">
+  <link rel="stylesheet" href="/src/css/help.css">
+</head>
+<body>
+  <header class="mdl-layout__header">
+    <div class="mdl-layout__header-row">
+      <span class="mdl-layout-title">UTEQGram - Ayuda</span>
+      <div class="mdl-layout-spacer"></div>
+      <nav class="mdl-navigation">
+        <a class="mdl-navigation__link" href="/">Volver al feed</a>
+      </nav>
+    </div>
+  </header>
+  <main class="help-content">
+    <h1>Ayuda</h1>
+    <h2>Publicar</h2>
+    <ol>
+      <li>En el feed, presiona el botón <strong>+</strong>.</li>
+      <li>Escribe un título y una ubicación.</li>
+      <li>Opcionalmente, pega una URL HTTPS directa a una imagen. El proyecto no sube archivos a Firebase Storage; sin URL se usa la imagen predeterminada.</li>
+      <li>Presiona <strong>Publicar</strong>. Si Firebase rechaza el envío, revisa las reglas de Realtime Database y el mensaje que aparece en el feed.</li>
+    </ol>
+    <h2>Usar sin conexión</h2>
+    <p>Después de abrir la aplicación con internet y recargarla una vez, el service worker guarda los archivos principales y IndexedDB conserva las publicaciones que se cargaron. Para probarlo en Chrome:</p>
+    <ol>
+      <li>Abre la app con internet y recárgala una vez para que el service worker controle la página.</li>
+      <li>Abre las herramientas de desarrollador (F12) y entra a <strong>Application → Service Workers</strong>.</li>
+      <li>Activa <strong>Offline</strong> y recarga el sitio. El feed y las publicaciones previamente guardadas deben seguir disponibles.</li>
+      <li>Desactiva <strong>Offline</strong> para volver a conectarte. Las publicaciones pendientes se intentarán sincronizar.</li>
+    </ol>
+    <p>Las publicaciones nuevas creadas sin conexión quedan guardadas en este dispositivo. Para comprobar que llegaron a Firebase, revisa la ruta <code>post</code> en Realtime Database al recuperar internet.</p>
+    <h2>Notificaciones</h2>
+    <p>El botón solicita permiso del navegador y muestra una notificación de prueba. No hay un servidor de notificaciones push: no se reciben avisos automáticos de publicaciones hechas por otras personas.</p>
+    <p><a href="/">Regresar a UTEQGram</a></p>
+  </main>
+</body>
+</html>
